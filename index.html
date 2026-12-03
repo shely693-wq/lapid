@@ -58,7 +58,7 @@
   .js .fact { animation:rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(.3s + var(--i, 0) * .12s); }
   .fact:nth-child(2) { --i:1; } .fact:nth-child(3) { --i:2; } .fact:nth-child(4) { --i:3; }
   @keyframes rise { from { opacity:0; transform:translateY(24px); } }
-  .fact [data-count] { display:inline-block; min-width:.62em; text-align:center; font-variant-numeric:tabular-nums; }
+  .fact b .cnum { display:inline-block; min-width:.62em; text-align:center; font-style:normal; font-size:inherit; font-weight:inherit; color:var(--gold); line-height:inherit; font-variant-numeric:tabular-nums; }
   .fact b { display:block; font-size:22px; font-weight:800; color:var(--gold); line-height:1.2; }
   .fact > span { font-size:14px; color:var(--mute); }
   .cta { display:inline-flex; align-items:center; gap:10px; margin-top:34px; background:var(--gold); color:var(--ink); font-weight:800; font-size:18px; padding:14px 28px; border-radius:40px; text-decoration:none; transition:transform .2s, box-shadow .2s; }
@@ -221,9 +221,9 @@
     <p class="sub">הכשרת מפקדים בקבע ראשוני</p>
     <div class="facts">
       <div class="fact"><b><bdi dir="ltr">13–31.12.2026</bdi></b><span>תאריכי ההכשרה</span></div>
-      <div class="fact"><b><span data-count="3">3</span> שבועות</b><span>ימים א׳–ה׳</span></div>
-      <div class="fact"><b><span data-count="3">3</span> חלקים</b><span>תהליך גיבוש תפיסת תפקיד וזהות מובנה</span></div>
-      <div class="fact"><b><span data-count="8">8</span> סדנאות</b><span>והתנסויות מעשיות</span></div>
+      <div class="fact"><b><em class="cnum" data-count="3">3</em> שבועות</b><span>ימים א׳–ה׳</span></div>
+      <div class="fact"><b><em class="cnum" data-count="3">3</em> חלקים</b><span>תהליך גיבוש תפיסת תפקיד וזהות מובנה</span></div>
+      <div class="fact"><b><em class="cnum" data-count="8">8</em> סדנאות</b><span>והתנסויות מעשיות</span></div>
     </div>
     <div class="countdown" id="countdown" aria-label="זמן שנותר עד פתיחת ההכשרה">
       <div class="cd-row">
