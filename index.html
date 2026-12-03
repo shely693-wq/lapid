@@ -55,12 +55,12 @@
   .hero .sub { font-size:clamp(16px, 2vw, 22px); letter-spacing:6px; margin-top:6px; }
   .facts { display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; }
   .fact { background:rgba(13,24,48,.78); border:1px solid rgba(226,178,98,.4); border-radius:12px; padding:12px 18px; }
-  .js .fact { animation:rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(.5s + var(--i, 0) * .2s); }
+  .js .fact { animation:rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(.3s + var(--i, 0) * .12s); }
   .fact:nth-child(2) { --i:1; } .fact:nth-child(3) { --i:2; } .fact:nth-child(4) { --i:3; }
   @keyframes rise { from { opacity:0; transform:translateY(24px); } }
   .fact [data-count] { display:inline-block; min-width:.62em; text-align:center; font-variant-numeric:tabular-nums; }
   .fact b { display:block; font-size:22px; font-weight:800; color:var(--gold); line-height:1.2; }
-  .fact span { font-size:14px; color:var(--mute); }
+  .fact > span { font-size:14px; color:var(--mute); }
   .cta { display:inline-flex; align-items:center; gap:10px; margin-top:34px; background:var(--gold); color:var(--ink); font-weight:800; font-size:18px; padding:14px 28px; border-radius:40px; text-decoration:none; transition:transform .2s, box-shadow .2s; }
   .cta:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(226,178,98,.3); }
   .cta svg { width:20px; height:20px; }
@@ -451,7 +451,7 @@ function board(w) {
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.fact [data-count]').forEach((n, k) => {
-    const to = +n.dataset.count, delay = 700 + [0, 200, 400][k] , dur = 1300;
+    const to = +n.dataset.count, delay = 450 + [0, 120, 240][k], dur = 700;
     n.textContent = '0';
     const t0 = performance.now() + delay;
     function step(now) {
