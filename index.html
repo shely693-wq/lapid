@@ -33,12 +33,11 @@
   .dark .lede { color:var(--mute); }
 
   /* nav */
-  nav { position:sticky; top:0; z-index:30; background:rgba(13,24,48,.94); backdrop-filter:blur(10px); border-bottom:1px solid rgba(226,178,98,.2); }
+  nav { position:sticky; top:0; z-index:30; background:var(--navy); border-bottom:1px solid rgba(226,178,98,.2); }
   nav .container { display:flex; align-items:center; justify-content:space-between; gap:20px; height:64px; }
   .brand { display:flex; align-items:center; gap:10px; color:var(--cream); text-decoration:none; font-weight:900; font-size:22px; white-space:nowrap; }
   .brand img { width:30px; height:37px; object-fit:contain; }
-  nav .links { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; }
-  nav .links::-webkit-scrollbar { display:none; }
+  nav .links { display:flex; gap:4px; }
   nav .links a { color:var(--mute); text-decoration:none; font-size:15px; font-weight:500; padding:8px 14px; border-radius:20px; white-space:nowrap; transition:background .2s, color .2s; }
   nav .links a:hover, nav .links a.on { background:var(--gold); color:var(--ink); }
 
@@ -55,7 +54,7 @@
   .hero .tag { font-size:clamp(24px, 3.4vw, 40px); font-weight:800; color:var(--gold); margin-top:14px; }
   .hero .sub { font-size:clamp(16px, 2vw, 22px); letter-spacing:6px; margin-top:6px; }
   .facts { display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; }
-  .fact { background:rgba(245,239,227,.08); border:1px solid rgba(226,178,98,.32); border-radius:12px; padding:12px 18px; }
+  .fact { background:rgba(13,24,48,.78); border:1px solid rgba(226,178,98,.4); border-radius:12px; padding:12px 18px; }
   .fact b { display:block; font-size:22px; font-weight:800; color:var(--gold); line-height:1.2; }
   .fact span { font-size:14px; color:var(--mute); }
   .cta { display:inline-flex; align-items:center; gap:10px; margin-top:34px; background:var(--gold); color:var(--ink); font-weight:800; font-size:18px; padding:14px 28px; border-radius:40px; text-decoration:none; transition:transform .2s, box-shadow .2s; }
@@ -63,8 +62,8 @@
   .cta svg { width:20px; height:20px; }
   .countdown { margin-top:36px; }
   .cd-label { font-size:14px; letter-spacing:3px; color:var(--mute); margin-bottom:10px; }
-  .cd-row { display:flex; align-items:flex-start; gap:10px; direction:rtl; }
-  .cd { background:rgba(13,24,48,.55); border:1px solid rgba(226,178,98,.45); border-radius:14px; width:96px; padding:12px 0 10px; text-align:center; }
+  .cd-row { display:flex; align-items:flex-start; gap:10px; direction:rtl; max-width:460px; }
+  .cd { flex:1 1 0; min-width:0; background:rgba(13,24,48,.78); border:1px solid rgba(226,178,98,.45); border-radius:14px; padding:12px 0 10px; text-align:center; }
   .cd b { display:block; font-size:44px; font-weight:900; line-height:1; color:var(--gold); font-variant-numeric:tabular-nums; }
   .cd b.tick { animation:tick .35s ease-out; }
   @keyframes tick { from { opacity:.35; transform:translateY(-6px); } }
@@ -90,18 +89,16 @@
 
   /* workshops */
   .ws-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:48px; }
-  .ws { background:var(--paper); border-radius:16px; padding:30px 22px 26px; text-align:center; box-shadow:0 2px 12px rgba(11,20,38,.05); transition:transform .25s, box-shadow .25s; }
-  .ws:hover { transform:translateY(-5px); box-shadow:0 14px 30px rgba(11,20,38,.1); }
-  .ws .ic { width:68px; height:68px; margin:0 auto 18px; border-radius:50%; background:var(--goldL); display:flex; align-items:center; justify-content:center; transition:background .25s; }
-  .ws:hover .ic { background:var(--gold); }
+  .ws { background:var(--paper); border-radius:16px; padding:28px 22px 26px; text-align:center; box-shadow:0 2px 12px rgba(11,20,38,.05); }
+  .ws p { font-size:15px; color:var(--muteD); line-height:1.5; margin-top:8px; }
+  .ws .ic { width:68px; height:68px; margin:0 auto 16px; border-radius:50%; background:var(--goldL); display:flex; align-items:center; justify-content:center; }
   .ws svg { width:32px; height:32px; stroke:var(--goldD); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .ws:hover svg { stroke:var(--ink); }
   .ws h3 { font-size:19px; font-weight:800; line-height:1.3; }
 
   /* program */
   .prog-head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
   .weeks { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:40px 0 28px; }
-  .wtab { text-align:right; border:1.5px solid rgba(11,20,38,.14); background:var(--paper); border-radius:16px; padding:18px 22px; color:var(--ink); transition:all .25s; }
+  .wtab { text-align:center; border:1.5px solid rgba(11,20,38,.14); background:var(--paper); border-radius:16px; padding:18px 22px; color:var(--ink); transition:all .25s; }
   .wtab .n { font-size:14px; font-weight:700; letter-spacing:2px; color:var(--goldD); }
   .wtab .t { display:block; font-size:20px; font-weight:800; margin-top:2px; line-height:1.25; }
   .wtab .d { font-size:14px; color:var(--muteD); }
@@ -166,8 +163,26 @@
     .board-top .logo { display:none; }
     nav .brand span { display:none; }
     .emblems { position:static; margin-bottom:22px; } .emblems img { height:48px; }
+    .hero::after { background:linear-gradient(180deg, rgba(13,24,48,.94) 0%, rgba(13,24,48,.86) 60%, rgba(13,24,48,.9) 100%); }
+    nav .container { gap:8px; padding:0 12px; height:56px; }
+    nav .links { flex:1; justify-content:space-between; gap:2px; }
+    nav .links a { font-size:13.5px; padding:7px 9px; }
+    .brand img { width:26px; height:32px; }
+    html { scroll-padding-top:64px; }
+    .hero .sub { letter-spacing:3px; }
+    .facts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .fact { padding:10px 14px; }
+    .fact:nth-child(1), .fact:nth-child(3) { grid-column:1 / -1; }
+    .fact:nth-child(3) { order:3; }
+    .ws-grid { grid-template-columns:1fr; gap:12px; }
+    .ws { display:grid; grid-template-columns:52px 1fr; gap:4px 16px; text-align:right; padding:20px 18px; align-items:start; }
+    .ws .ic { width:52px; height:52px; margin:0; grid-row:span 2; }
+    .ws svg { width:26px; height:26px; }
+    .ws h3 { font-size:18px; }
+    .ws p { margin-top:0; }
   }
-  @media (max-width: 420px) { .cd { width:68px; } .cd b { font-size:30px; } .cd-row { gap:4px; } .cd-row i { font-size:24px; } .ws-grid { grid-template-columns:1fr 1fr; gap:12px; } .ws { padding:22px 12px; } .ws h3 { font-size:16px; } }
+  @media (max-width: 420px) { .cd b { font-size:32px; } .cd span { font-size:12px; } .cd-row { gap:3px; } .cd-row i { font-size:22px; } nav .links a { font-size:12.5px; padding:7px 7px; } }
+  @media (max-width: 350px) { nav .links a { font-size:11.5px; padding:6px 5px; } .brand img { width:22px; height:27px; } }
   @media (prefers-reduced-motion: reduce) { *, *::before { animation:none !important; transition:none !important; } .js .rv { opacity:1; transform:none; } html { scroll-behavior:auto; } }
   @media print {
     nav, .cta, .countdown, .weeks { display:none; }
@@ -201,7 +216,7 @@
     <p class="tag">לוקחים פיקוד, יוצרים דרך</p>
     <p class="sub">הכשרת מפקדים בקבע ראשוני</p>
     <div class="facts">
-      <div class="fact"><b>13–31.12.2026</b><span>תאריכי ההכשרה</span></div>
+      <div class="fact"><b><bdi dir="ltr">13–31.12.2026</bdi></b><span>תאריכי ההכשרה</span></div>
       <div class="fact"><b>3 שבועות</b><span>ימים א׳–ה׳</span></div>
       <div class="fact"><b>3 חלקים</b><span>תהליך גיבוש תפיסת תפקיד וזהות מובנה</span></div>
       <div class="fact"><b>8 סדנאות</b><span>והתנסויות מעשיות</span></div>
@@ -262,14 +277,14 @@
     <h2 class="rv">סדנאות והתנסויות מעשיות</h2>
     <p class="lede rv">סימולציות פיקודיות, מטלות כתיבה, תרגול ראיונות אישיים ויצירת תוצרים לטובת ייעול תהליכי עבודה תוך שילוב כלי בינה מלאכותית.</p>
     <div class="ws-grid">
-      <div class="ws rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div><h3>סדנת חוסן ומסוגלות</h3></div>
-      <div class="ws rv" style="--d:.06s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div><h3>סדנת טכניקות השפעה</h3></div>
-      <div class="ws rv" style="--d:.12s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></div><h3>סימולציות פיקודיות</h3></div>
-      <div class="ws rv" style="--d:.18s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>סדנת ראיון אישי ותרגול ראיונות</h3></div>
-      <div class="ws rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><h3>סדנת חניכה ומתן משוב</h3></div>
-      <div class="ws rv" style="--d:.06s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg></div><h3>סדנת אוריינות וכתיבה צבאית</h3></div>
-      <div class="ws rv" style="--d:.12s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></div><h3>סדנת בינה מלאכותית</h3></div>
-      <div class="ws rv" style="--d:.18s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div><h3>סדנת Excel</h3></div>
+      <div class="ws rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div><div><h3>סדנת חוסן ומסוגלות</h3><p>התמודדות בלחץ, גמישות מחשבתית, ניהול זמן, תיעדוף וקבלת החלטות באי־ודאות</p></div></div>
+      <div class="ws rv" style="--d:.06s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div><div><h3>סדנת טכניקות השפעה</h3><p>כלים פרקטיים להנעה והובלה של פקודים ועמיתים, ללא תלות בסמכות הפורמלית</p></div></div>
+      <div class="ws rv" style="--d:.12s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg></div><div><h3>סימולציות פיקודיות</h3><p>תרגול מעשי של תרחישי פיקוד ופיתוח מיומנויות תגובה וקבלת החלטות</p></div></div>
+      <div class="ws rv" style="--d:.18s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><h3>סדנת ראיון אישי ותרגול ראיונות</h3><p>ראיון אישי אפקטיבי: פתיחות, היכרות ואיסוף נתונים על החייל</p></div></div>
+      <div class="ws rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><div><h3>סדנת חניכה ומתן משוב</h3><p>חניכה אפקטיבית, משוב מקדם ובניית תהליכי למידה ושיפור</p></div></div>
+      <div class="ws rv" style="--d:.06s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg></div><div><h3>סדנת אוריינות וכתיבה צבאית</h3><p>מקבלת המשימה, דרך עיבוד ומיפוי ועד מסמך מפורט לפי כללי הכתיבה הצבאית</p></div></div>
+      <div class="ws rv" style="--d:.12s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></div><div><h3>סדנת בינה מלאכותית</h3><p>שילוב בינה מלאכותית לייעול העבודה ופיתוח כלים ניהוליים</p></div></div>
+      <div class="ws rv" style="--d:.18s"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div><div><h3>סדנת Excel</h3><p>ניהול, עיבוד וניתוח נתונים לייעול העבודה היומיומית והמנהלתית</p></div></div>
     </div>
   </div>
 </section>
@@ -396,7 +411,7 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'
 function board(w) {
   return `<div class="board">
     <div class="board-top">
-      <div><h3>${w.n} · ${esc(w.title)}</h3><p>${w.dates}.2026</p></div>
+      <div><h3>${w.n} · ${esc(w.title)}</h3><p><bdi dir="ltr">${w.dates}.2026</bdi></p></div>
       <div class="logo"><b>לפי״ד</b><span>הכשרת מפקדים בקבע ראשוני</span></div>
     </div>
     <div class="days">${w.days.map(([d, items], j) => `<div class="day">
@@ -414,7 +429,7 @@ function board(w) {
   WEEKS.forEach((w, i) => {
     const b = document.createElement('button');
     b.className = 'wtab'; b.setAttribute('role', 'tab');
-    b.innerHTML = `<span class="n">${w.n} · ${w.dates}</span><span class="t">${esc(w.title)}</span>`;
+    b.innerHTML = `<span class="n">${w.n} · <bdi dir="ltr">${w.dates}</bdi></span><span class="t">${esc(w.title)}</span>`;
     b.onclick = () => { cur = i; render(); };
     tabs.appendChild(b);
   });
