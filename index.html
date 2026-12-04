@@ -333,6 +333,9 @@
 
 <script>
 document.documentElement.classList.add('js');
+/* safety net: if anything in the script fails on an older phone, show all content anyway */
+window.addEventListener('error', function () { document.documentElement.classList.remove('js'); });
+setTimeout(function () { var r = document.querySelectorAll('.rv'); for (var i = 0; i < r.length; i++) r[i].classList.add('in'); }, 4000);
 
 /* type: '' topic · 'proc' processing · 'event' special · 'soft' admin */
 const WEEKS = [
